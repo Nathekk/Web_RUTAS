@@ -16,6 +16,7 @@
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
     <link href="css/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="leaflet-routing-machine.css" />
 </head>
 <body>
 
@@ -25,28 +26,23 @@
         <a class="navbar-brand fw-bold text-success" href="#">
             <i class="fas fa-route me-2"></i>Rutas Fuerteventura
         </a>
-        <button
-                class="navbar-toggler"
-                type="button"
-                data-mdb-collapse-init
-                data-mdb-target="#navbarRutas"
-                aria-controls="navbarRutas"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-mdb-collapse-init
+                data-mdb-target="#navbarRutas" aria-controls="navbarRutas"
+                aria-expanded="false" aria-label="Toggle navigation">
             <i class="fas fa-bars"></i>
         </button>
-
     </div>
 </nav>
 
+<!-- Hero -->
 <header>
     <div class="p-5 text-center bg-image shadow-3"
-         style="background-image: url('https://mdbcdn.b-cdn.net/img/new/slides/041.webp'); height: 400px;">
+         style="background-image: url('https://images.pexels.com/photos/4434600/pexels-photo-4434600.jpeg'); height: 400px;">
         <div class="mask" style="background-color: rgba(0, 0, 0, 0.6);">
             <div class="d-flex justify-content-center align-items-center h-100">
                 <div class="text-white">
                     <h1 class="mb-3 fw-bold">Las mejores rutas</h1>
-                    <h4 class="mb-4">Descubre Fuerteventura y sus caminos</h4>
+                    <h4 class="mb-4">Descubre Fuerteventura desde el Parque Tecnológico</h4>
                     <a class="btn btn-outline-light btn-lg" href="#rutas" role="button" data-mdb-ripple-init>
                         Ver rutas
                     </a>
@@ -60,36 +56,34 @@
 <main class="container my-5" id="rutas">
     <div class="row g-4">
 
-        <!-- Columna izquierda descripción + listado -->
+        <!-- Columna izquierda: descripción + listado -->
         <div class="col-lg-5">
 
-            <!-- descripción-->
             <div id="caja-descripcion" class="card shadow-3 p-4 mb-4">
-                <h3 id="desc-titulo" class="h5 text-success mb-2">Las mejores rutas de Fuerteventura</h3>
+                <h3 id="desc-titulo" class="h5 text-success mb-2">Rutas desde el Parque Tecnológico</h3>
                 <p id="desc-texto" class="text-muted mb-0">
-                    Mejoras rutas texto
+                    Selecciona una ruta para ver su descripción y trazado en el mapa.
                 </p>
             </div>
 
-            <!-- rutas -->
             <div class="d-flex flex-column gap-3">
                 <div class="card ruta-card shadow-2 p-3" role="button" tabindex="0"
                      data-mdb-ripple-init onclick="seleccionarRuta('ruta1')">
-                    <h5 class="mb-1 fw-semibold">#1 - Parque Tecnológico - Los Estancos Tetir</h5>
+                    <h5 class="mb-1 fw-semibold">#1 - Parque Tecnológico – Los Estancos – Tetir</h5>
                     <p class="mb-0 text-muted small">
-                        <i class="fas fa-mountain me-1"></i>Nivel
-                        <span class="mx-2">•</span>km
-                        <span class="mx-2">•</span>horas
+                        <i class="fas fa-mountain me-1"></i>Fácil
+                        <span class="mx-2">•</span>12 km
+                        <span class="mx-2">•</span>Est. 3-4 h
                     </p>
                 </div>
 
                 <div class="card ruta-card shadow-2 p-3" role="button" tabindex="0"
                      data-mdb-ripple-init onclick="seleccionarRuta('ruta2')">
-                    <h5 class="mb-1 fw-semibold">#2 - Parque Tecnológico - Barranco de Río Cabras Puerto del Rosario</h5>
+                    <h5 class="mb-1 fw-semibold">#2 - Parque Tecnológico – Barranco de Río Cabras – Puerto del Rosario</h5>
                     <p class="mb-0 text-muted small">
-                        <i class="fas fa-hiking me-1"></i>Nivel
-                        <span class="mx-2">•</span>km
-                        <span class="mx-2">•</span>horas
+                        <i class="fas fa-hiking me-1"></i>Moderada
+                        <span class="mx-2">•</span>18 km
+                        <span class="mx-2">•</span>Est. 4-5 h
                     </p>
                 </div>
 
@@ -97,9 +91,9 @@
                      data-mdb-ripple-init onclick="seleccionarRuta('ruta3')">
                     <h5 class="mb-1 fw-semibold">#3 - Parque Tecnológico – Casillas del Ángel</h5>
                     <p class="mb-0 text-muted small">
-                        <i class="fas fa-hiking me-1"></i>Nivel
-                        <span class="mx-2">•</span>km
-                        <span class="mx-2">•</span>horas
+                        <i class="fas fa-hiking me-1"></i>Moderada
+                        <span class="mx-2">•</span>11,3 km
+                        <span class="mx-2">•</span>Est. 3 h
                     </p>
                 </div>
             </div>
@@ -115,16 +109,13 @@
 </main>
 <!-- Footer -->
 <footer class="text-center text-lg-start bg-body-tertiary text-muted">
-    <!-- Section: Links  -->
     <section class="">
         <div class="container text-center text-md-start mt-5">
-            <!-- Grid row -->
             <div class="row mt-3">
-                <!-- Grid column -->
                 <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-                    <!-- Content -->
                     <h6 class="text-uppercase fw-bold mb-4">
-                        <i class="fas fa-gem me-3"></i>Company name
+                        <i class="fas fa-route me-2"></i>Rutas Fuerteventura
+
                     </h6>
                     <p>
                         Here you can use rows and columns to organize your footer content. Lorem ipsum
@@ -132,45 +123,19 @@
                     </p>
                 </div>
                 <!-- Grid column -->
-
-                <!-- Grid column -->
-                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
-                    <!-- Links -->
-                    <h6 class="text-uppercase fw-bold mb-4">
-                        Products
-                    </h6>
-                    <p>
-                        <a href="#" class="text-reset">Angular</a>
-                    </p>
-                    <p>
-                        <a href="#" class="text-reset">React</a>
-                    </p>
-                    <p>
-                        <a href="#" class="text-reset">Vue</a>
-                    </p>
-                    <p>
-                        <a href="#" class="text-reset">Laravel</a>
-                    </p>
-                </div>
-                <!-- Grid column -->
-
-                <!-- Grid column -->
                 <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
                     <!-- Links -->
                     <h6 class="text-uppercase fw-bold mb-4">
                         Useful links
                     </h6>
                     <p>
-                        <a href="#" class="text-reset">Pricing</a>
+                        <a href="#" class="text-reset">Mas Rutas</a>
                     </p>
                     <p>
-                        <a href="#" class="text-reset">Settings</a>
+                        <a href="#" class="text-reset">Descubre Fuerteventura</a>
                     </p>
                     <p>
-                        <a href="#" class="text-reset">Orders</a>
-                    </p>
-                    <p>
-                        <a href="#" class="text-reset">Help</a>
+                        <a href="#" class="text-reset">Senderismo</a>
                     </p>
                 </div>
                 <!-- Grid column -->
@@ -179,10 +144,10 @@
                 <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
                     <!-- Links -->
                     <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
-                    <p><i class="fas fa-home me-3"></i> New York, NY 10012, US</p>
+                    <p><i class="fas fa-home me-3"></i>Fuerteventura - Parque Tecnologico</p>
                     <p>
                         <i class="fas fa-envelope me-3"></i>
-                        info@example.com
+                        fuerteventura@example.com
                     </p>
                     <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
                     <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
@@ -196,7 +161,7 @@
 
     <!-- Copyright -->
     <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
-        © 2026 Copyright
+        <a href="http://localhost:63342/Web_RUTAS/index.html?_ijt=sjk6c4q3dua8deflu1batq65b9&amp;_ij_reload=RELOAD_ON_SAVE">RUTAS</a> © 2026 by <a href="https://example.com">Nathan Revilla</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
     </div>
     <!-- Copyright -->
 </footer>
