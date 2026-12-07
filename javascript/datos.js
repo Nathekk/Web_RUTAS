@@ -26,7 +26,7 @@ const RUTAS = [
         "dificultad": "Moderada",
         "km": 7.5,
         "min": 102,
-        "foto": "260352",
+        "foto": "18489769",
         "descripcion": "Itinerario de media distancia que conecta el interior con la costa siguiendo el curso natural del Barranco de Río Cabras. Durante el trayecto disfrutarás de un entorno de gran valor ecológico, perfecto para el avistamiento de aves esteparias y autóctonas entre tarajales y tabaibas. El camino desciende progresivamente por senderos peatonales hasta llegar al núcleo urbano y costero de Puerto del Rosario, la actual capital de la isla.",
         "puntos": [
             {
@@ -47,7 +47,7 @@ const RUTAS = [
         "dificultad": "Difícil",
         "km": 11,
         "min": 152,
-        "foto": "1005417",
+        "foto": "18489744",
         "descripcion": "Una ruta exigente por su longitud y exposición al sol, pensada para senderistas habituales que buscan adentrarse en la Fuerteventura más auténtica y rural. El trazado cruza amplias llanuras pedregosas, antiguos muros de piedra seca y lomas suaves con vistas despejadas del interior de la isla, culminando en el tranquilo caserío de Casillas del Ángel y su emblemática iglesia de Santa Ana, del siglo XVIII.",
         "puntos": [
             {
