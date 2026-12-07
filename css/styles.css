@@ -5,20 +5,156 @@
     z-index: 0;
 }
 
-/* Ocultar panel de instrucciones de Leaflet Routing Machine */
-.leaflet-routing-container {
-    display: none !important;
-}
-
 .ruta-card {
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
     border-left: 4px solid transparent;
 }
 
-.ruta-card:hover, .ruta-card:focus {
+.ruta-card:hover, .ruta-card:focus-visible {
     background-color: #f8f9fa;
     transform: translateY(-2px) scale(1.01);
     border-left-color: #19b227;
-    outline: none;
+}
+
+.verde {
+    color: #146c2e;
+}
+
+.btn-verde, .btn-verde:hover, .btn-verde:focus {
+    background: #146c2e;
+    color: #fff;
+}
+
+.ruta-card {
+    text-align: left;
+    border-width: 0 0 0 4px;
+    border-style: solid;
+}
+
+.ruta-card[aria-pressed="true"] {
+    border-left-color: #146c2e;
+    background: #eaf5ec;
+}
+
+.ruta-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+}
+
+:focus-visible {
+    outline: 3px solid #146c2e !important;
+    outline-offset: 3px;
+}
+
+header :focus-visible {
+    outline-color: #fff !important;
+}
+
+.saltar {
+    position: absolute;
+    left: -999px;
+}
+
+.saltar:focus {
+    left: 8px;
+    top: 8px;
+    z-index: 2000;
+    background: #fff;
+    padding: 8px;
+}
+
+header {
+    position: relative;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 60px;
+    background: #fff;
+    pointer-events: none;
+    clip-path: polygon(0 100%, 0 70%, 15% 20%, 28% 65%, 47% 0, 63% 70%, 78% 30%, 100% 80%, 100% 100%);
+}
+
+@media (max-width: 576px) {
+    #mapa {
+        height: 60vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ruta-card {
+        transition: none;
+    }
+}
+
+section[aria-labelledby="desc-titulo"] {
+    border-top: 6px solid #146c2e;
+}
+
+.dato {
+    background: #eaf5ec;
+    border-radius: 8px;
+    padding: 12px;
+    height: 100%;
+}
+
+.dato dt {
+    color: #146c2e;
+    font-weight: 500;
+    font-size: .85rem;
+}
+
+.dato dd {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.hitos {
+    list-style: none;
+    padding: 0;
+}
+
+.hitos li {
+    position: relative;
+    padding: 0 0 20px 32px;
+}
+
+.hitos li::before {
+    content: "▲";
+    position: absolute;
+    left: 0;
+    color: #146c2e;
+}
+
+.hitos li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 24px;
+    bottom: 2px;
+    border-left: 2px dashed #146c2e;
+}
+
+.barra {
+    height: 6px;
+    background: #eaf5ec;
+    border-radius: 3px;
+    margin-top: 6px;
+}
+
+.barra span {
+    display: block;
+    height: 100%;
+    background: #146c2e;
+    border-radius: 3px;
+}
+
+.consejos {
+    background: #eaf5ec;
+    border-radius: 12px;
 }

@@ -6,34 +6,34 @@
     <title>Rutas</title>
 
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet"/>
     <!-- MDB -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.3.0/mdb.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.3.0/mdb.min.css" rel="stylesheet"/>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
     <link href="css/styles.css" rel="stylesheet">
-    <link rel="stylesheet" href="leaflet-routing-machine.css" />
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary shadow-1">
+<a class="saltar" href="#rutas">Saltar al contenido</a>
+<nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary shadow-1" aria-label="Principal">
     <div class="container-fluid">
-        <a class="navbar-brand fw-bold text-success" href="#">
-            <i class="fas fa-route me-2"></i>Rutas Fuerteventura
-        </a>
-        <button class="navbar-toggler" type="button" data-mdb-collapse-init
-                data-mdb-target="#navbarRutas" aria-controls="navbarRutas"
-                aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-        </button>
+        <a class="navbar-brand fw-bold verde" href="#"><i class="fas fa-route me-2" aria-hidden="true"></i>Rutas
+            Fuerteventura</a>
+        <button class="navbar-toggler" type="button" data-mdb-collapse-init data-mdb-target="#menu" aria-controls="menu"
+                aria-expanded="false" aria-label="Abrir menú"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#rutas">Rutas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#consejos">Consejos</a></li>
+            </ul>
+        </div>
     </div>
 </nav>
-
 <!-- Hero -->
 <header>
     <div class="p-5 text-center bg-image shadow-3"
@@ -42,7 +42,7 @@
             <div class="d-flex justify-content-center align-items-center h-100">
                 <div class="text-white">
                     <h1 class="mb-3 fw-bold">Las mejores rutas</h1>
-                    <h4 class="mb-4">Descubre Fuerteventura desde el Parque Tecnológico</h4>
+                    <p class="h4 mb-4">Descubre Fuerteventura desde el Parque Tecnológico</p>
                     <a class="btn btn-outline-light btn-lg" href="#rutas" role="button" data-mdb-ripple-init>
                         Ver rutas
                     </a>
@@ -52,92 +52,82 @@
     </div>
 </header>
 
-<!-- Contenido -->
-<main class="container my-5" id="rutas">
+<main class="container my-5" id="rutas" tabindex="-1">
+    <h2 class="verde mb-3">Rutas desde el Parque Tecnológico</h2>
+    <div id="aviso" class="alert alert-warning d-none" role="status">Sin conexión. Puede que el mapa y las rutas no
+        carguen.
+    </div>
     <div class="row g-4">
-
-        <!-- Columna izquierda: descripción + listado -->
-        <div class="col-lg-5">
-
-            <div id="caja-descripcion" class="card shadow-3 p-4 mb-4">
-                <h3 id="desc-titulo" class="h5 text-success mb-2">Rutas desde el Parque Tecnológico</h3>
-                <p id="desc-texto" class="text-muted mb-0">
-                    Selecciona una ruta para ver su descripción y trazado en el mapa.
-                </p>
+        <div class="col-lg-5 order-2 order-lg-1">
+            <div class="row g-2 mb-3">
+                <div class="col-6"><label for="f-dif" class="form-label">Dificultad</label>
+                    <select id="f-dif" class="form-select">
+                        <option value="">Todas</option>
+                        <option>Fácil</option>
+                        <option>Moderada</option>
+                        <option>Difícil</option>
+                    </select></div>
+                <div class="col-6"><label for="f-km" class="form-label">Distancia máxima</label>
+                    <select id="f-km" class="form-select">
+                        <option value="999">Cualquiera</option>
+                        <option value="10">10 km</option>
+                        <option value="15">15 km</option>
+                        <option value="20">20 km</option>
+                    </select></div>
             </div>
-
-            <div class="d-flex flex-column gap-3">
-
-                <!-- Ruta 1 -->
-                <div class="card ruta-card shadow-2 p-3" role="button" tabindex="0"
-                     data-mdb-ripple-init onclick="seleccionarRuta('ruta1')">
-                    <div class="row g-0 align-items-center">
-                        <!-- Imagen -->
-                        <div class="col-4 col-md-3">
-                            <img src="https://images.pexels.com/photos/4434600/pexels-photo-4434600.jpeg?auto=compress&cs=tinysrgb&w=300"
-                                 alt="Paisaje de Tetir" class="img-fluid rounded-3 object-fit-cover w-100" style="height: 90px;">
-                        </div>
-                        <!-- Texto -->
-                        <div class="col-8 col-md-9 ps-3">
-                            <h6 class="mb-1 fw-semibold text-truncate">#1 - Parque Tecnológico – Los Estancos – Tetir</h6>
-                            <p class="mb-0 text-muted small">
-                                <i class="fas fa-mountain me-1"></i>Fácil
-                                <span class="mx-1">•</span>2,1 km
-                                <span class="mx-1">•</span>Est 30 minutos
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ruta 2 -->
-                <div class="card ruta-card shadow-2 p-3" role="button" tabindex="0"
-                     data-mdb-ripple-init onclick="seleccionarRuta('ruta2')">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-4 col-md-3">
-                            <img src="https://images.pexels.com/photos/260352/pexels-photo-260352.jpeg?auto=compress&cs=tinysrgb&w=300"
-                                 alt="Barranco de Río Cabras" class="img-fluid rounded-3 object-fit-cover w-100" style="height: 90px;">
-                        </div>
-                        <div class="col-8 col-md-9 ps-3">
-                            <h6 class="mb-1 fw-semibold text-truncate">#2 - Parque Tecnológico – Barranco de Río Cabras – Puerto del Rosario</h6>
-                            <p class="mb-0 text-muted small">
-                                <i class="fas fa-hiking me-1"></i>Moderada
-                                <span class="mx-1">•</span>7,5 km
-                                <span class="mx-1">•</span>Est 1h 42m
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ruta 3 -->
-                <div class="card ruta-card shadow-2 p-3" role="button" tabindex="0"
-                     data-mdb-ripple-init onclick="seleccionarRuta('ruta3')">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-4 col-md-3">
-                            <img src="https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg?auto=compress&cs=tinysrgb&w=300"
-                                 alt="Casillas del Ángel" class="img-fluid rounded-3 object-fit-cover w-100" style="height: 90px;">
-                        </div>
-                        <div class="col-8 col-md-9 ps-3">
-                            <h6 class="mb-1 fw-semibold text-truncate">#3 - Parque Tecnológico – Casillas del Ángel</h6>
-                            <p class="mb-0 text-muted small">
-                                <i class="fas fa-hiking me-1"></i>Difícil
-                                <span class="mx-1">•</span>11 km
-                                <span class="mx-1">•</span>Est 2h 32m
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="lista" class="d-flex flex-column gap-3"></div>
+            <p id="vacio" class="d-none" role="status">Ninguna ruta cumple los filtros. Prueba con más distancia u otra
+                dificultad.</p>
         </div>
-
-        <!-- Columna derecha: mapa -->
-        <div class="col-lg-7">
-            <div class="card shadow-3 p-2 h-100">
-                <div id="mapa"></div>
+        <div class="col-lg-7 order-1 order-lg-2">
+            <div class="card shadow-3 p-2">
+                <div id="mapa" role="region" aria-label="Mapa de rutas. Debajo hay una descripción en texto."></div>
+                <button id="btn-gps" type="button" class="btn btn-verde mt-2" aria-pressed="false" data-mdb-ripple-init>
+                    <i class="fas fa-location-crosshairs me-2" aria-hidden="true"></i><span>Mostrar mi ubicación</span>
+                </button>
+                <p id="gps" class="small m-2" aria-live="polite"></p>
             </div>
         </div>
     </div>
+    <section class="card shadow-3 p-4 mt-4" aria-labelledby="desc-titulo">
+        <h3 id="desc-titulo" class="h5 verde">Descripción de la ruta</h3>
+        <p id="desc-texto" aria-live="polite">Selecciona una ruta para ver su trazado y hitos.</p>
+        <div id="detalle"></div>
+    </section>
+    <section id="consejos" class="consejos mt-5 p-4" aria-labelledby="t-consejos">
+        <h2 id="t-consejos" class="verde h3 text-center mb-4"><i class="fas fa-mountain-sun me-2"
+                                                                 aria-hidden="true"></i>Antes de salir</h2>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+                <div class="card h-100 shadow-2 text-center p-3">
+                    <i class="fas fa-bottle-water fa-2x verde mb-3" aria-hidden="true"></i>
+                    <h3 class="h6 fw-bold">Agua y sol</h3>
+                    <p class="mb-0 small">Lleva agua suficiente, gorra y protector solar: hay muy poca sombra.</p></div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card h-100 shadow-2 text-center p-3">
+                    <i class="fas fa-temperature-high fa-2x verde mb-3" aria-hidden="true"></i>
+                    <h3 class="h6 fw-bold">Hora y tiempo</h3>
+                    <p class="mb-0 small">Evita las horas centrales del día y los avisos por calor, viento o calima.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card h-100 shadow-2 text-center p-3">
+                    <i class="fas fa-shoe-prints fa-2x verde mb-3" aria-hidden="true"></i>
+                    <h3 class="h6 fw-bold">Calzado</h3>
+                    <p class="mb-0 small">Usa calzado cerrado y no entres en barrancos si hay riesgo de lluvia.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card h-100 shadow-2 text-center p-3">
+                    <i class="fas fa-map-location-dot fa-2x verde mb-3" aria-hidden="true"></i>
+                    <h3 class="h6 fw-bold">Trazado</h3>
+                    <p class="mb-0 small">Los trazados son automáticos y pueden incluir carretera. Comprueba el
+                        camino.</p></div>
+            </div>
+        </div>
+    </section>
 </main>
-<!-- Footer -->
 <footer class="text-center text-lg-start bg-body-tertiary text-muted">
     <section class="">
         <div class="container text-center text-md-start mt-5">
@@ -148,8 +138,8 @@
 
                     </h6>
                     <p>
-                        Here you can use rows and columns to organize your footer content. Lorem ipsum
-                        dolor sit amet, consectetur adipisicing elit.
+                        Si te gusta el senderismo y hacer rutas, tenemos distintas dificultades para elegir, todos desde
+                        el punto de partida del Parque Tecnológico.
                     </p>
                 </div>
                 <!-- Grid column -->
@@ -159,13 +149,13 @@
                         Useful links
                     </h6>
                     <p>
-                        <a href="#" class="text-reset">Mas Rutas</a>
+                        <a href="https://www.alltrails.com/es/spain/fuerteventura" class="text-reset">Mas Rutas</a>
                     </p>
                     <p>
-                        <a href="#" class="text-reset">Descubre Fuerteventura</a>
+                        <a href="https://www.visitfuerteventura.com/" class="text-reset">Descubre Fuerteventura</a>
                     </p>
                     <p>
-                        <a href="#" class="text-reset">Senderismo</a>
+                        <a href="https://www.visitfuerteventura.com/senderos-fuerteventura/" class="text-reset">Senderismo</a>
                     </p>
                 </div>
                 <!-- Grid column -->
@@ -180,7 +170,7 @@
                         fuerteventura@example.com
                     </p>
                     <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
-                    <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
+
                 </div>
                 <!-- Grid column -->
             </div>
@@ -191,15 +181,26 @@
 
     <!-- Copyright -->
     <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
-        <a href="http://localhost:63342/Web_RUTAS/index.html?_ijt=sjk6c4q3dua8deflu1batq65b9&amp;_ij_reload=RELOAD_ON_SAVE">RUTAS</a> © 2026 by <a href="https://example.com">Nathan Revilla</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+        <a href="http://localhost:63342/Web_RUTAS/index.html?_ijt=sjk6c4q3dua8deflu1batq65b9&amp;_ij_reload=RELOAD_ON_SAVE">RUTAS</a>
+        © 2026 by <a href="https://example.com">Nathan Revilla</a> is licensed under <a
+            href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><img
+            src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""
+            style="max-width: 1em;max-height:1em;margin-left: .2em;"><img
+            src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""
+            style="max-width: 1em;max-height:1em;margin-left: .2em;"><img
+            src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt=""
+            style="max-width: 1em;max-height:1em;margin-left: .2em;">
+        <p class="small mb-0">Mapas y rutas: © colaboradores de OpenStreetMap (ODbL), OpenTopoMap y Esri. Cálculo: OSRM
+            (FOSSGIS). Altitud: Open-Meteo / Copernicus. Fotos: Pexels.</p>
+
     </div>
     <!-- Copyright -->
 </footer>
-<!-- Footer -->
-<!-- Scripts -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.3.0/mdb.umd.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="javascript/datos.js"></script>
+<script src="javascript/calculo.js"></script>
 <script src="javascript/index.js"></script>
 </body>
 </html>
