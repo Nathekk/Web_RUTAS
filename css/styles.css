@@ -5,10 +5,20 @@
     z-index: 0;
 }
 
+.text-muted {
+    color: #495057 !important;
+}
+
+.consejos .text-muted,
+footer.text-muted {
+    color: #3f464c !important;
+}
+
 .ruta-card {
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
     border-left: 4px solid transparent;
+    text-align: left;
 }
 
 .ruta-card:hover, .ruta-card:focus-visible {
@@ -24,12 +34,6 @@
 .btn-verde, .btn-verde:hover, .btn-verde:focus {
     background: #146c2e;
     color: #fff;
-}
-
-.ruta-card {
-    text-align: left;
-    border-width: 0 0 0 4px;
-    border-style: solid;
 }
 
 .ruta-card[aria-pressed="true"] {
@@ -131,6 +135,9 @@ section[aria-labelledby="desc-titulo"] {
     color: #146c2e;
 }
 
+.text-warning{
+    color: #b46626 !important;
+}
 .hitos li:not(:last-child)::after {
     content: "";
     position: absolute;
