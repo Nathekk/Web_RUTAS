@@ -1,0 +1,24 @@
+#mapa {
+    height: 500px;
+    width: 100%;
+    border-radius: 8px;
+    z-index: 0;
+}
+
+/* Ocultar panel de instrucciones de Leaflet Routing Machine */
+.leaflet-routing-container {
+    display: none !important;
+}
+
+.ruta-card {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.ruta-card:hover, .ruta-card:focus {
+    background-color: #f8f9fa;
+    transform: translateY(-2px) scale(1.01);
+    border-left-color: #19b227;
+    outline: none;
+}
