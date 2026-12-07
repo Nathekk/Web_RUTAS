@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
-const num = n => n.toLocaleString('es-ES', {maximumFractionDigits: 1});
+const num = n => n.toLocaleString('es-ES', { maximumFractionDigits: 1 });
 
 // Capas base
-const capa = (url, attribution, maxZoom = 19) => L.tileLayer(url, {attribution, maxZoom});
+const capa = (url, attribution, maxZoom = 19) => L.tileLayer(url, { attribution, maxZoom });
 const osm = capa('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap');
 const callejero = location.protocol === 'file:'
     ? capa('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', '© Esri')
@@ -10,9 +10,9 @@ const callejero = location.protocol === 'file:'
 const topo = capa('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', '© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)', 17);
 const satelite = capa('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', '© Esri, Maxar, Earthstar Geographics');
 
-const map = L.map('mapa', {layers: [callejero]}).setView(ORIGEN, 13);
-L.control.layers({Callejero: callejero, Topografico: topo, Satelite: satelite}).addTo(map);
-L.marker(ORIGEN, {title: 'Salida: Parque Tecnológico'}).addTo(map).bindPopup('Salida: Parque Tecnológico');
+const map = L.map('mapa', { layers: [callejero] }).setView(ORIGEN, 13);
+L.control.layers({ Callejero: callejero, Topografico: topo, Satelite: satelite }).addTo(map);
+L.marker(ORIGEN, { title: 'Salida: Parque Tecnológico' }).addTo(map).bindPopup('Salida: Parque Tecnológico');
 const capaRuta = L.layerGroup().addTo(map);
 
 let rutas = [];
@@ -56,9 +56,9 @@ async function seleccionarRuta(id) {
         if (activa !== id) return;
         const p = geo.properties;
         limpiar();
-        const linea = L.geoJSON(geo, {style: {color: '#146c2e', weight: 5}}).addTo(capaRuta);
-        ruta.puntos.forEach(x => L.marker(x.coord, {title: x.nombre}).bindPopup(`<strong>${x.nombre}</strong><br>${x.info}`).addTo(capaRuta));
-        map.fitBounds(linea.getBounds(), {padding: [30, 30]});
+        const linea = L.geoJSON(geo, { style: { color: '#146c2e', weight: 5 } }).addTo(capaRuta);
+        ruta.puntos.forEach(x => L.marker(x.coord, { title: x.nombre }).bindPopup(`<strong>${x.nombre}</strong><br>${x.info}`).addTo(capaRuta));
+        map.fitBounds(linea.getBounds(), { padding: [30, 30] });
 
         const desnivel = p.desnivel === null ? 'No disponible' : `${p.desnivel} m`;
         const tiempo = p.min < 60 ? `${p.min} min` : `${Math.floor(p.min / 60)} h ${p.min % 60} min`;
@@ -66,7 +66,7 @@ async function seleccionarRuta(id) {
 
         const datos = [['route', 'Distancia', `${num(p.km)} km`], ['clock', 'Tiempo de ida', tiempo],
             ['mountain', 'Desnivel positivo', desnivel], ['person-hiking', 'Dificultad', ruta.dificultad]];
-        const hitos = [{nombre: 'Parque Tecnológico', info: 'Punto de salida.'}, ...ruta.puntos];
+        const hitos = [{ nombre: 'Parque Tecnológico', info: 'Punto de salida.' }, ...ruta.puntos];
         const total = p.tramos.reduce((suma, t) => suma + t.metros, 0);
 
         $('desc-texto').textContent = ruta.descripcion;
@@ -99,7 +99,7 @@ async function seleccionarRuta(id) {
 
 // Geolocalización en tiempo real
 let vigilancia = null;
-const yo = L.circleMarker(ORIGEN, {radius: 9, color: '#fff', fillColor: '#0b5ed7', fillOpacity: 1});
+const yo = L.circleMarker(ORIGEN, { radius: 9, color: '#fff', fillColor: '#0b5ed7', fillOpacity: 1 });
 
 function estadoBoton(siguiendo) {
     $('btn-gps').setAttribute('aria-pressed', siguiendo);
@@ -121,17 +121,17 @@ $('btn-gps').addEventListener('click', () => {
     let anterior = '';
     estadoBoton(true);
     $('gps').textContent = 'Buscando tu posición…';
-    vigilancia = navigator.geolocation.watchPosition(({coords}) => {
+    vigilancia = navigator.geolocation.watchPosition(({ coords }) => {
         const aqui = [coords.latitude, coords.longitude];
         yo.setLatLng(aqui).addTo(map);
         const texto = `Estás a ${num(map.distance(aqui, ORIGEN) / 1000)} km en línea recta del punto de inicio.`;
         if (texto !== anterior) $('gps').textContent = anterior = texto;
-        if (primera) map.fitBounds([aqui, ORIGEN], {padding: [40, 40], maxZoom: 16});
+        if (primera) map.fitBounds([aqui, ORIGEN], { padding: [40, 40], maxZoom: 16 });
         primera = false;
     }, e => {
         if (e.code === e.PERMISSION_DENIED) pararGPS('Permiso denegado. Actívalo en los ajustes del navegador.');
         else $('gps').textContent = anterior = 'No se encuentra tu posición. Seguimos intentándolo.';
-    }, {enableHighAccuracy: true, timeout: 15000});
+    }, { enableHighAccuracy: true, timeout: 15000 });
 });
 
 $('lista').addEventListener('click', e => {
@@ -165,26 +165,25 @@ async function iniciar() {
     // Sustituye los datos estimados por los del trazado real
     try {
         for (const r of rutas) {
-            const {properties} = await obtenerGeoJSON(r);
-            Object.assign(r, {km: properties.km, min: properties.min});
+            const { properties } = await obtenerGeoJSON(r);
+            Object.assign(r, { km: properties.km, min: properties.min });
         }
         pintarLista();
     } catch (error) {
         console.warn(error);
     }
 }
-
 iniciar();
 
 // Descarga del trazado con sus puntos de interés
 function crearGeoJSON(ruta, geo) {
     const pois = ruta.puntos.map(x => ({
         type: 'Feature',
-        geometry: {type: 'Point', coordinates: [x.coord[1], x.coord[0]]},
-        properties: {nombre: x.nombre, info: x.info}
+        geometry: { type: 'Point', coordinates: [x.coord[1], x.coord[0]] },
+        properties: { nombre: x.nombre, info: x.info }
     }));
-    const trazado = {...geo, properties: {...geo.properties, nombre: ruta.titulo, dificultad: ruta.dificultad}};
-    return JSON.stringify({type: 'FeatureCollection', features: [trazado, ...pois]});
+    const trazado = { ...geo, properties: { ...geo.properties, nombre: ruta.titulo, dificultad: ruta.dificultad } };
+    return JSON.stringify({ type: 'FeatureCollection', features: [trazado, ...pois] });
 }
 
 function crearGPX(ruta, geo) {
